@@ -1,103 +1,115 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
-export default function Vitrine() {
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const response = await fetch('/api/products');
-                if (!response.ok) throw new Error('Erro ao carregar a vitrine.');
-                
-                const data = await response.json();
-                setProducts(data);
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchProducts();
-    }, []);
-
-    if (loading) return <div style={{ textAlign: 'center', padding: '40px', fontSize: '18px' }}>Carregando loja...</div>;
-    if (error) return <div style={{ color: 'red', textAlign: 'center', padding: '40px' }}>{error}</div>;
+export default function Vitrine({ products, loading }) {
+    if (loading) {
+        return (
+            <div style={{ textAlign: 'center', padding: '60px', color: '#718096', fontFamily: 'sans-serif' }}>
+                <p style={{ fontSize: '18px' }}>Carregando produtos da loja...</p>
+            </div>
+        );
+    }
 
     return (
-        <div style={{ backgroundColor: '#f9fafb', minHeight: '100vh', padding: '40px 20px', fontFamily: 'sans-serif' }}>
-            <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-                
-                {/* Cabeçalho da Loja */}
-                <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-                    <h1 style={{ color: '#2E4032', fontSize: '36px', margin: '0 0 10px 0' }}>Terere_cb 🌿</h1>
-                    <p style={{ color: '#666', fontSize: '18px' }}>A tradição do campo direto para a sua garrafa.</p>
-                </div>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif', padding: '40px 20px' }}>
+            
+            {/* Cabeçalho da Loja */}
+            <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+                <h1 style={{ color: '#1a202c', fontSize: '32px', margin: '0 0 10px 0', fontWeight: '800' }}>
+                    Terere_cb
+                </h1>
+                <p style={{ color: '#718096', fontSize: '16px', margin: 0 }}>
+                    A tradição do campo direto para a sua garrafa.
+                </p>
+            </div>
 
-                {products.length === 0 ? (
-                    <p style={{ textAlign: 'center', color: '#666' }}>Nenhum produto disponível no momento.</p>
-                ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '30px' }}>
-                        {products.map(product => (
-                            <div key={product.id} style={{ 
-                                backgroundColor: '#fff', borderRadius: '12px', overflow: 'hidden',
-                                boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', transition: 'transform 0.2s',
-                                display: 'flex', flexDirection: 'column'
-                            }}>
-                                
-                                {/* Placeholder da Imagem com cor temática (Verde Escuro) */}
+            {products.length === 0 ? (
+                <div style={{ textAlign: 'center', color: '#a0aec0', marginTop: '40px' }}>
+                    <p style={{ fontSize: '16px' }}>Nenhum produto em exibição no momento.</p>
+                </div>
+            ) : (
+                <div style={{ 
+                    display: 'grid', 
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', 
+                    gap: '30px' 
+                }}>
+                    {products.map((product) => {
+                        const displayCopy = (product.marketing_copys && product.marketing_copys.length > 0)
+                            ? product.marketing_copys[0].ai_generated_text
+                            : (product.ai_generated_catalog && product.ai_generated_catalog !== 'Nenhuma copy gerada.'
+                                ? product.ai_generated_catalog
+                                : product.features);
+
+                        return (
+                            <div 
+                                key={product.id}
+                                style={{
+                                    backgroundColor: '#fff',
+                                    border: '1px solid #e2e8f0',
+                                    borderRadius: '12px',
+                                    overflow: 'hidden',
+                                    boxShadow: '0 4px 6px rgba(0,0,0,0.05)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    transition: 'transform 0.2s, box-shadow 0.2s'
+                                }}
+                            >
+                                {/* Espaço reservado para a imagem real */}
                                 <div style={{ 
-                                    height: '220px', backgroundColor: '#2E4032', display: 'flex', 
-                                    alignItems: 'center', justifyContent: 'center', color: '#889a8c', fontSize: '50px'
+                                    height: '200px', 
+                                    backgroundColor: '#27382b', 
+                                    display: 'flex', 
+                                    alignItems: 'center', 
+                                    justifyContent: 'center',
+                                    color: '#cbd5e0',
+                                    fontSize: '14px'
                                 }}>
-                                    🧉
+                                    <span>[ Imagem do Produto ]</span>
                                 </div>
 
-                                {/* Corpo do Produto */}
-                                <div style={{ padding: '25px', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+                                {/* Conteúdo do Card */}
+                                <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
                                     <span style={{ 
                                         color: '#2b6cb0', fontSize: '12px', fontWeight: 'bold', 
-                                        textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px'
+                                        textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px', display: 'block'
                                     }}>
                                         {product.category}
                                     </span>
-                                    
+
                                     <h3 style={{ 
-                                        margin: '0 0 12px 0', color: '#1a202c', fontSize: '19px', 
-                                        fontWeight: '800', lineHeight: '1.3'
+                                        margin: '0 0 12px 0', color: '#1a202c', fontSize: '18px', 
+                                        fontWeight: '700', lineHeight: '1.3'
                                     }}>
                                         {product.name}
                                     </h3>
-                                    
+
                                     <div style={{ 
-                                        fontSize: '15px', color: '#4a5568', lineHeight: '1.6', 
+                                        fontSize: '14px', color: '#4a5568', lineHeight: '1.6', 
                                         flexGrow: 1, marginBottom: '20px',
-                                        maxHeight: '120px', // média de 5 linhas
-                                        overflowY: 'auto',  // barra de rolagem vertical
-                                        paddingRight: '5px', // espaço da barra
-                                        whiteSpace: 'pre-wrap' // formatacao texto
+                                        maxHeight: '110px', overflowY: 'auto', paddingRight: '5px',
+                                        whiteSpace: 'pre-wrap'
                                     }}>
-                                        {product.ai_generated_catalog}
+                                        {displayCopy}
                                     </div>
 
-                                    <button style={{ 
-                                        width: '100%', padding: '15px', backgroundColor: '#38a169', color: 'white', 
-                                        border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', 
-                                        cursor: 'pointer', transition: 'background-color 0.3s'
-                                    }}
-                                    onMouseOver={(e) => e.target.style.backgroundColor = '#2f855a'}
-                                    onMouseOut={(e) => e.target.style.backgroundColor = '#38a169'}
-                                    >
-                                        Adicionar ao Carrinho
-                                    </button>
+                                    <div style={{ marginTop: 'auto' }}>
+                                        <button 
+                                            style={{
+                                                width: '100%', padding: '12px', backgroundColor: '#38a169', color: '#fff',
+                                                border: 'none', borderRadius: '6px', fontSize: '15px', fontWeight: 'bold',
+                                                cursor: 'pointer', transition: 'background-color 0.2s'
+                                            }}
+                                            onMouseOver={(e) => e.target.style.backgroundColor = '#2f855a'}
+                                            onMouseOut={(e) => e.target.style.backgroundColor = '#38a169'}
+                                        >
+                                            Adicionar ao Carrinho
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        ))}
-                    </div>
-                )}
-            </div>
+                        );
+                    })}
+                </div>
+            )}
         </div>
     );
 }

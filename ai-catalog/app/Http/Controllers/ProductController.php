@@ -21,10 +21,21 @@ class ProductController extends Controller
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:100',
             'features' => 'required|string',
-            'image_path' => 'nullable|string'
+            'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048'
         ]);
 
-        $produto = Product::create($validated);
+        $caminhoDaImagem = null;
+
+        if ($request->hasFile('image')) {
+            $caminhoDaImagem = $request->file('image')->store('products', 'public');
+        }
+
+        $produto = Product::create([
+            'name' => $validated['name'],
+            'category' => $validated['category'],
+            'features' => $validated['features'],
+            'image_path' => $caminhoDaImagem
+        ]);
 
         return response()->json([
             'mensagem' => 'Produto cadastrado no estoque com sucesso!',
@@ -45,6 +56,7 @@ class ProductController extends Controller
             'name' => 'sometimes|string|max:255',
             'category' => 'sometimes|string|max:100',
             'features' => 'sometimes|string',
+            'image_path' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048'
         ]);
 
         $produto->update($validated);

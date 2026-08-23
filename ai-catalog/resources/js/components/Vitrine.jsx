@@ -53,17 +53,24 @@ export default function Vitrine({ products, loading }) {
                                     transition: 'transform 0.2s, box-shadow 0.2s'
                                 }}
                             >
-                                {/* Espaço reservado para a imagem real */}
+                                {/* Renderização da Imagem com Fallback */}
                                 <div style={{ 
-                                    height: '200px', 
-                                    backgroundColor: '#27382b', 
-                                    display: 'flex', 
-                                    alignItems: 'center', 
-                                    justifyContent: 'center',
-                                    color: '#cbd5e0',
-                                    fontSize: '14px'
+                                    height: '200px', backgroundColor: '#e2e8f0', 
+                                    display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                                    overflow: 'hidden' 
                                 }}>
-                                    <span>[ Imagem do Produto ]</span>
+                                    {product.image_path ? (
+                                        <img 
+                                            src={`/storage/${product.image_path}`} 
+                                            alt={product.name} 
+                                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                        />
+                                    ) : (
+                                        <div style={{ textAlign: 'center', color: '#a0aec0' }}>
+                                            <span style={{ fontSize: '40px' }}>📦</span>
+                                            <p style={{ margin: '5px 0 0 0', fontSize: '14px', fontWeight: 'bold' }}>Sem foto</p>
+                                        </div>
+                                    )}
                                 </div>
 
                                 {/* Conteúdo do Card */}

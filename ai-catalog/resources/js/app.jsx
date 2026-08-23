@@ -109,6 +109,14 @@ function App() {
                 
                 {currentScreen === 'marketing' && <MarketingManager selectedProduct={selectedProductForMarketing} />}
                 
+                {currentScreen === 'marketing' && (
+                    <MarketingManager 
+                        selectedProduct={selectedProductForMarketing} 
+                        products={globalProducts}
+                        refreshData={fetchGlobalProducts}
+                    />
+                )}
+                
                 {/* A memória cache para as telas filhas */}
                 {currentScreen === 'dashboard' && (
                     <Dashboard 

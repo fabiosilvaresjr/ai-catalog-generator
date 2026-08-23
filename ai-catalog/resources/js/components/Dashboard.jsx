@@ -87,9 +87,13 @@ export default function Dashboard({ products, loading, refreshData }) {
                     gap: '20px' 
                 }}>
                     {filteredProducts.map((product) => {
+                        const oldCopy = product.ai_generated_catalog && product.ai_generated_catalog !== 'Nenhuma copy gerada.' 
+                            ? product.ai_generated_catalog 
+                            : null;
+                            
                         const latestCopy = product.marketing_copys && product.marketing_copys.length > 0
                             ? product.marketing_copys[0].ai_generated_text
-                            : (product.ai_generated_catalog || null);
+                            : oldCopy;
 
                         return (
                             <div 
@@ -102,20 +106,38 @@ export default function Dashboard({ products, loading, refreshData }) {
                                 }}
                             >
                                 <div>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
-                                        <h3 style={{ 
-                                            margin: 0, color: '#2b6cb0', fontSize: '18px', 
-                                            fontWeight: 'bold', lineHeight: '1.3', paddingRight: '10px'
+                                    {/* Thumbnail e Cabeçalho agrupados */}
+                                    <div style={{ display: 'flex', gap: '15px', marginBottom: '12px', alignItems: 'center' }}>
+                                        {/* Quadrado da Imagem */}
+                                        <div style={{ 
+                                            width: '50px', height: '50px', borderRadius: '8px', 
+                                            backgroundColor: '#edf2f7', overflow: 'hidden', flexShrink: 0,
+                                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                            border: '1px solid #e2e8f0'
                                         }}>
-                                            {product.name}
-                                        </h3>
-                                        <span style={{ 
-                                            backgroundColor: '#edf2f7', padding: '4px 10px', 
-                                            borderRadius: '12px', fontSize: '12px', fontWeight: 'bold', 
-                                            color: '#4a5568', flexShrink: 0 
-                                        }}>
-                                            {product.category}
-                                        </span>
+                                            {product.image_path ? (
+                                                <img src={`/storage/${product.image_path}`} alt="thumb" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                            ) : (
+                                                <span style={{ fontSize: '20px' }}>📦</span>
+                                            )}
+                                        </div>
+
+                                        {/* Título e Categoria */}
+                                        <div style={{ flexGrow: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                            <h3 style={{ 
+                                                margin: 0, color: '#2b6cb0', fontSize: '18px', 
+                                                fontWeight: 'bold', lineHeight: '1.3', paddingRight: '10px' 
+                                            }}>
+                                                {product.name}
+                                            </h3>
+                                            <span style={{ 
+                                                backgroundColor: '#edf2f7', padding: '4px 10px', 
+                                                borderRadius: '12px', fontSize: '12px', fontWeight: 'bold', 
+                                                color: '#4a5568', flexShrink: 0 
+                                            }}>
+                                                {product.category}
+                                            </span>
+                                        </div>
                                     </div>
                                     
                                     <div style={{ marginBottom: '15px' }}>

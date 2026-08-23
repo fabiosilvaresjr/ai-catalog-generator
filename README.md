@@ -55,9 +55,9 @@ O projeto está em evolução contínua. Abaixo estão as etapas concluídas e o
 - [ ] **Funil de Vendas (Checkout/Contato):** Criar sistema de carrinho na Vitrine Pública integrado com captura de e-mail e número (WhatsApp) para facilitar o fechamento de vendas.
 
 ### Fase 7: Inteligência Artificial Avançada e Arquitetura de Dados
-- [ ] **CRUD Base de Produtos:** Separar o cadastro físico do produto (Nome, Categoria, Imagem) da geração de marketing, permitindo gerenciar o estoque independentemente.
-- [ ] **Múltiplas Copys de Marketing:** Permitir que um único produto tenha várias descrições geradas pela IA (ex: versão curta para Instagram, versão longa para o site).
-- [ ] **Suporte a Imagens:** Adicionar upload de fotos (`Storage` do Laravel) e exibição dinâmica na Vitrine Pública.
+- [x] **CRUD Base de Produtos:** Separar o cadastro físico do produto (Nome, Categoria, Imagem) da geração de marketing, permitindo gerenciar o estoque independentemente.
+- [x] **Múltiplas Copys de Marketing:** Permitir que um único produto tenha várias descrições geradas pela IA (ex: versão curta para Instagram, versão longa para o site).
+- [x] **Suporte a Imagens:** Adicionar upload de fotos (`Storage` do Laravel) e exibição dinâmica na Vitrine Pública.
 - [ ] **IA com Visão Computacional:** Integrar um modelo de visão (ex: *LLaVA*) para analisar a foto enviada pelo usuário, auto-preencher os dados do produto e gerar um marketing ainda mais assertivo baseado na imagem.
 
 ### Fase 8: Inbound Marketing e Comunidade (Blog)

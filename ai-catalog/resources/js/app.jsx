@@ -107,8 +107,6 @@ function App() {
             <main style={{ padding: currentScreen === 'vitrine' ? '0' : '20px' }}>
                 {currentScreen === 'form' && <ProductForm onProductCreated={handleProductCreated} />}
                 
-                {currentScreen === 'marketing' && <MarketingManager selectedProduct={selectedProductForMarketing} />}
-                
                 {currentScreen === 'marketing' && (
                     <MarketingManager 
                         selectedProduct={selectedProductForMarketing} 

@@ -60,33 +60,33 @@ export default function Dashboard({ products, loading, refreshData }) {
         }
     };
 
-    const handleDelete = async (id) => {
-        if (!window.confirm('Tem certeza que deseja excluir este produto do estoque?')) {
-            return;
-        }
-
+    //Deletando o produto
+    const executeDelete = async (id) => {
         const toastId = toast.loading('Excluindo produto...');
         try {
             const response = await fetch(`/api/products/${id}`, {
                 method: 'DELETE',
-                headers: {
-                    'Accept': 'application/json',
-                }
+                headers: { 'Accept': 'application/json' }
             });
-
-            if (!response.ok) {
-                throw new Error('Erro ao excluir o produto.');
-            }
+            if (!response.ok) throw new Error('Erro ao excluir o produto.');
 
             toast.success('Produto excluído com sucesso!', { id: toastId });
-            
-            // Atualiza o cache global do App.jsx
-            if (refreshData) {
-                refreshData();
-            }
+            if (refreshData) refreshData();
         } catch (err) {
             toast.error(err.message || 'Erro ao processar exclusão.', { id: toastId });
         }
+    };
+
+    const handleDelete = (id) => {
+        toast((t) => (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
+                <span style={{ fontWeight: 'bold', color: '#2d3748' }}>Excluir este produto definitivamente?</span>
+                <div style={{ display: 'flex', gap: '10px' }}>
+                    <button onClick={() => { toast.dismiss(t.id); executeDelete(id); }} style={{ padding: '6px 12px', backgroundColor: '#e53e3e', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>Sim, excluir</button>
+                    <button onClick={() => toast.dismiss(t.id)} style={{ padding: '6px 12px', backgroundColor: '#edf2f7', color: '#4a5568', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>Cancelar</button>
+                </div>
+            </div>
+        ), { duration: Infinity, id: 'delete-confirm' });
     };
 
     const filteredProducts = products.filter(product => {

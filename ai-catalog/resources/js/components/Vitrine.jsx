@@ -34,7 +34,7 @@ export default function Vitrine({ products, loading }) {
                 }}>
                     {products.map((product) => {
                         const displayCopy = (product.marketing_copys && product.marketing_copys.length > 0)
-                            ? product.marketing_copys[0].ai_generated_text
+                            ? product.marketing_copys[product.marketing_copys.length - 1].ai_generated_text
                             : (product.ai_generated_catalog && product.ai_generated_catalog !== 'Nenhuma copy gerada.'
                                 ? product.ai_generated_catalog
                                 : product.features);

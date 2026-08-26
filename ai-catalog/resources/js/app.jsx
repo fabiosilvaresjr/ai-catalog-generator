@@ -5,10 +5,23 @@ import ProductForm from './components/ProductForm';
 import Dashboard from './components/Dashboard';
 import Vitrine from './components/Vitrine';
 import MarketingManager from './components/MarketingManager';
+import Login from './components/Login';
 
 function App() {
-    const [currentScreen, setCurrentScreen] = useState('form'); 
+    // vitrine primeira tela
+    const [currentScreen, setCurrentScreen] = useState('vitrine'); 
     const [selectedProductForMarketing, setSelectedProductForMarketing] = useState(null);
+
+    // ==========================================
+    // CONTROLE DE AUTENTICAÇÃO
+    // ==========================================
+    const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem('auth_token'));
+
+    const handleLogout = () => {
+        localStorage.removeItem('auth_token');
+        setIsAuthenticated(false); 
+        setCurrentScreen('vitrine'); 
+    };
 
     // ==========================================
     // CACHE DE ESTADO GLOBAL
@@ -53,61 +66,75 @@ function App() {
                 justifyContent: 'space-between', alignItems: 'center',
                 boxShadow: '0 4px 6px rgba(0,0,0,0.1)', minHeight: '60px'
             }}>
+                {/* LADO ESQUERDO DO MENU: Botões de Admin (Só aparecem logado) */}
                 <div style={{ display: 'flex', gap: '20px', height: '100%' }}>
-                    <button 
-                        onClick={() => setCurrentScreen('form')}
-                        style={{
-                            backgroundColor: 'transparent', color: currentScreen === 'form' ? '#63b3ed' : '#a0aec0',
-                            border: 'none', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer',
-                            borderBottom: currentScreen === 'form' ? '3px solid #63b3ed' : '3px solid transparent',
-                            padding: '20px 0'
-                        }}
-                    >
-                        Cadastrar Estoque
-                    </button>
+                    {isAuthenticated && (
+                        <>
+                            <button 
+                                onClick={() => setCurrentScreen('form')}
+                                style={{ backgroundColor: 'transparent', color: currentScreen === 'form' ? '#63b3ed' : '#a0aec0', border: 'none', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer', borderBottom: currentScreen === 'form' ? '3px solid #63b3ed' : '3px solid transparent', padding: '20px 0' }}
+                            >
+                                Cadastrar Estoque
+                            </button>
 
-                    <button 
-                        onClick={() => setCurrentScreen('marketing')}
-                        style={{
-                            backgroundColor: 'transparent', color: currentScreen === 'marketing' ? '#d69e2e' : '#a0aec0',
-                            border: 'none', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer',
-                            borderBottom: currentScreen === 'marketing' ? '3px solid #d69e2e' : '3px solid transparent',
-                            padding: '20px 0'
-                        }}
-                    >
-                        Marketing Automatizado
-                    </button>
+                            <button 
+                                onClick={() => setCurrentScreen('marketing')}
+                                style={{ backgroundColor: 'transparent', color: currentScreen === 'marketing' ? '#d69e2e' : '#a0aec0', border: 'none', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer', borderBottom: currentScreen === 'marketing' ? '3px solid #d69e2e' : '3px solid transparent', padding: '20px 0' }}
+                            >
+                                Marketing Automatizado
+                            </button>
 
-                    <button 
-                        onClick={() => setCurrentScreen('dashboard')}
-                        style={{
-                            backgroundColor: 'transparent', color: currentScreen === 'dashboard' ? '#63b3ed' : '#a0aec0',
-                            border: 'none', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer',
-                            borderBottom: currentScreen === 'dashboard' ? '3px solid #63b3ed' : '3px solid transparent',
-                            padding: '20px 0'
-                        }}
-                    >
-                        Painel de Controle
-                    </button>
+                            <button 
+                                onClick={() => setCurrentScreen('dashboard')}
+                                style={{ backgroundColor: 'transparent', color: currentScreen === 'dashboard' ? '#63b3ed' : '#a0aec0', border: 'none', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer', borderBottom: currentScreen === 'dashboard' ? '3px solid #63b3ed' : '3px solid transparent', padding: '20px 0' }}
+                            >
+                                Painel de Controle
+                            </button>
+                        </>
+                    )}
                 </div>
 
-                <button 
-                    onClick={() => setCurrentScreen('vitrine')}
-                    style={{
-                        backgroundColor: currentScreen === 'vitrine' ? '#2f855a' : '#38a169', 
-                        color: '#fff', border: 'none', borderRadius: '20px', 
-                        padding: '8px 20px', fontSize: '14px', fontWeight: 'bold', 
-                        cursor: 'pointer', transition: 'background-color 0.3s'
-                    }}
-                >
-                    Minha Loja
-                </button>
+                {/* LADO DIREITO DO MENU: Loja e Login/Logout */}
+                <div style={{ display: 'flex', gap: '15px' }}>
+                    <button 
+                        onClick={() => setCurrentScreen('vitrine')}
+                        style={{ backgroundColor: currentScreen === 'vitrine' ? '#2f855a' : '#38a169', color: '#fff', border: 'none', borderRadius: '20px', padding: '8px 20px', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer', transition: 'background-color 0.3s' }}
+                    >
+                        Minha Loja
+                    </button>
+
+                    {!isAuthenticated ? (
+                        <button 
+                            onClick={() => setCurrentScreen('login')}
+                            style={{ backgroundColor: '#3182ce', color: '#fff', border: 'none', borderRadius: '20px', padding: '8px 20px', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}
+                        >
+                            Acesso Restrito
+                        </button>
+                    ) : (
+                        <button 
+                            onClick={handleLogout}
+                            style={{ backgroundColor: '#e53e3e', color: '#fff', border: 'none', borderRadius: '20px', padding: '8px 20px', fontSize: '14px', fontWeight: 'bold', cursor: 'pointer' }}
+                        >
+                            Sair (Logout)
+                        </button>
+                    )}
+                </div>
             </nav>
 
-            <main style={{ padding: currentScreen === 'vitrine' ? '0' : '20px' }}>
-                {currentScreen === 'form' && <ProductForm onProductCreated={handleProductCreated} />}
+            <main style={{ padding: (currentScreen === 'vitrine' || currentScreen === 'login') ? '0' : '20px' }}>
                 
-                {currentScreen === 'marketing' && (
+                {/* TELA DE LOGIN */}
+                {currentScreen === 'login' && (
+                    <Login onLoginSuccess={() => {
+                        setIsAuthenticated(true);
+                        setCurrentScreen('dashboard');
+                    }} />
+                )}
+
+                {/* TELAS PROTEGIDAS (Admin) */}
+                {currentScreen === 'form' && isAuthenticated && <ProductForm onProductCreated={handleProductCreated} />}
+                
+                {currentScreen === 'marketing' && isAuthenticated && (
                     <MarketingManager 
                         selectedProduct={selectedProductForMarketing} 
                         products={globalProducts}
@@ -115,8 +142,7 @@ function App() {
                     />
                 )}
                 
-                {/* A memória cache para as telas filhas */}
-                {currentScreen === 'dashboard' && (
+                {currentScreen === 'dashboard' && isAuthenticated && (
                     <Dashboard 
                         products={globalProducts} 
                         loading={isLoadingGlobal} 
@@ -124,6 +150,7 @@ function App() {
                     />
                 )}
                 
+                {/* TELA PÚBLICA */}
                 {currentScreen === 'vitrine' && (
                     <Vitrine 
                         products={globalProducts} 

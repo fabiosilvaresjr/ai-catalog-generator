@@ -43,7 +43,7 @@ O projeto está em evolução contínua. Abaixo estão as etapas concluídas e o
 - [ ] **Filas (Queues & Jobs):** Transferir a chamada da IA para processamento em background (Redis/Database), liberando a tela do usuário imediatamente.
 
 ### Fase 5: Segurança e Infraestrutura
-- [ ] **Autenticação (Laravel Sanctum):** Proteger as rotas de criação e exclusão, garantindo que apenas usuários logados alterem os catálogos.
+- [x] **Autenticação (Laravel Sanctum):** Proteger as rotas de criação e exclusão, garantindo que apenas usuários logados alterem os catálogos.
 - [ ] **Controle de Acesso (ACL/Roles):** Criar sistema de permissões hierárquicas (Visitante, Funcionário e Administrador) para controle de visualização e edição.
 - [ ] **Home Lab e Deploy:** Configurar túneis seguros, pensando em Cloudflare Tunnels, para expor a aplicação local com o Ollama para a internet. Ou hospedar em servidor próprio.
 - [ ] **Flexibilidade de Providers:** Refatorar o `AiService` para aceitar múltiplas IAs (Local ou Cloud) alternáveis via `.env`.

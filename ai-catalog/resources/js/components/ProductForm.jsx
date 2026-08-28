@@ -48,6 +48,7 @@ export default function ProductForm({ onProductCreated }) {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/json',
+                    'Authorization': `Bearer ${localStorage.getItem('auth_token')}`
                 },
                 body: payload // envia os arquivos
             });

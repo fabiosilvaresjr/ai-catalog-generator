@@ -66,7 +66,8 @@ export default function Dashboard({ products, loading, refreshData }) {
         try {
             const response = await fetch(`/api/products/${id}`, {
                 method: 'DELETE',
-                headers: { 'Accept': 'application/json' }
+                headers: { 'Accept': 'application/json' },
+                'Authorization': `Bearer ${localStorage.getItem('auth_token')}`
             });
             if (!response.ok) throw new Error('Erro ao excluir o produto.');
 

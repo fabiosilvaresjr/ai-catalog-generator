@@ -29,7 +29,10 @@ export default function MarketingManager({ selectedProduct, products = [], refre
         try {
             const response = await fetch('/api/marketing-copys', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 
+                    'Accept': 'application/json', 
+                    'Authorization': `Bearer ${localStorage.getItem('auth_token')}` 
+                },
                 body: JSON.stringify({
                     product_id: activeProduct.id,
                     target_platform: 'Geral',

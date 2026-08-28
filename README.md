@@ -40,10 +40,11 @@ O projeto está em evolução contínua. Abaixo estão as etapas concluídas e o
 ### Fase 4: Qualidade e Performance (Próximos Passos)
 - [x] **Filtros e Buscas:** Adicionar barra de pesquisa no Dashboard rodando em tempo real no Front-end (Filtro JS).
 - [ ] **Testes Automatizados (PHPUnit / Pest):** Implementar testes unitários e de integração (testando endpoints REST e "Mockando" o serviço de IA).
-- [ ] **Filas (Queues & Jobs):** Transferir a chamada da IA para processamento em background (Redis/Database), liberando a tela do usuário imediatamente.
+- [ ] **Filas da IA (Queues & Jobs):** Transferir a chamada da IA para processamento em background (Redis/Database), liberando a tela do usuário imediatamente.
 
 ### Fase 5: Segurança e Infraestrutura
 - [x] **Autenticação (Laravel Sanctum):** Proteger as rotas de criação e exclusão, garantindo que apenas usuários logados alterem os catálogos.
+- [ ] **Recuperação de Senha (Jobs & Mails):** Implementar o envio assíncrono de e-mails para redefinição de acesso utilizando filas em background, garantindo que a tela não congele.
 - [ ] **Controle de Acesso (ACL/Roles):** Criar sistema de permissões hierárquicas (Visitante, Funcionário e Administrador) para controle de visualização e edição.
 - [ ] **Home Lab e Deploy:** Configurar túneis seguros, pensando em Cloudflare Tunnels, para expor a aplicação local com o Ollama para a internet. Ou hospedar em servidor próprio.
 - [ ] **Flexibilidade de Providers:** Refatorar o `AiService` para aceitar múltiplas IAs (Local ou Cloud) alternáveis via `.env`.
